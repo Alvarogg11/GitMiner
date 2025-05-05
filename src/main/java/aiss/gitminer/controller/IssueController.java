@@ -34,10 +34,12 @@ public class IssueController {
 
     //GET http://localhost:8080/api//{state}
 
+    /*
     @GetMapping("{id}")
     public Issue findOneByState(String state) {
         Optional<Issue> issue = issueRepository.findById(state);
         return issue.get();
     }
+     */
 
 }
