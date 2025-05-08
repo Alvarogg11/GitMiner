@@ -1,5 +1,6 @@
 package aiss.gitminer.controller;
 
+import aiss.gitminer.exception.IssueNotFoundException;
 import aiss.gitminer.model.Commit;
 import aiss.gitminer.model.Issue;
 import aiss.gitminer.repository.IssueRepository;
@@ -27,8 +28,11 @@ public class IssueController {
     //GET http://localhost:8080/api//{id}
 
     @GetMapping("{id}")
-    public Issue findOneById(@PathVariable String id) {
+    public Issue findOneById(@PathVariable String id) throws IssueNotFoundException {
         Optional<Issue> issue = issueRepository.findById(id);
+        if (!issue.isPresent()) {
+            throw new IssueNotFoundException();
+        }
         return issue.get();
     }
 

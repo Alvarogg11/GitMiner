@@ -1,5 +1,6 @@
 package aiss.gitminer.controller;
 
+import aiss.gitminer.exception.CommitNotFoundException;
 import aiss.gitminer.model.Commit;
 import aiss.gitminer.model.Project;
 import aiss.gitminer.repository.CommitRepository;
@@ -26,8 +27,11 @@ public class CommitController {
     //GET http://localhost:8080/api/commits/{id}
 
     @GetMapping("{id}")
-    public Commit findOne(@PathVariable String id) {
+    public Commit findOne(@PathVariable String id) throws CommitNotFoundException {
         Optional<Commit> commit = commitRepository.findById(id);
+        if(!commit.isPresent()) {
+            throw new CommitNotFoundException();
+        }
         return commit.get();
     }
 

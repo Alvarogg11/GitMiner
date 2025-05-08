@@ -1,5 +1,6 @@
 package aiss.gitminer.controller;
 
+import aiss.gitminer.exception.CommentNotFoundException;
 import aiss.gitminer.model.Comment;
 import aiss.gitminer.model.Commit;
 import aiss.gitminer.repository.CommentRepository;
@@ -27,8 +28,11 @@ public class CommentController {
     //GET http://localhost:8080/api/comments/{id}
 
     @GetMapping("{id}")
-    public Comment findOne(@PathVariable String id) {
+    public Comment findOne(@PathVariable String id)throws CommentNotFoundException {
         Optional<Comment> comment = commentRepository.findById(id);
+        if(!comment.isPresent()) {
+            throw new CommentNotFoundException();
+        }
         return comment.get();
     }
 

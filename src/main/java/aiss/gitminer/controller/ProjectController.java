@@ -1,5 +1,7 @@
 package aiss.gitminer.controller;
 
+import aiss.gitminer.exception.CommitNotFoundException;
+import aiss.gitminer.exception.ProjectNotFoundException;
 import aiss.gitminer.model.Project;
 import aiss.gitminer.repository.ProjectRepository;
 import aiss.gitminer.service.ProjectService;
@@ -32,11 +34,15 @@ public class ProjectController {
     //GET http://localhost:8080/api/projects/{id}
 
     @GetMapping("{id}")
-    public Project findOne(@PathVariable String id) {
+    public Project findOne(@PathVariable String id) throws ProjectNotFoundException {
         Optional<Project> project = projectRepository.findById(id);
+        if (!project.isPresent()) {
+            throw new ProjectNotFoundException();
+        }
         return project.get();
     }
 
+    //cambio
 
     //POST http://localhost:8080/api/projects
     @ResponseStatus(HttpStatus.CREATED)
