@@ -11,8 +11,9 @@ public class ProjectService {
     @Autowired
     RestTemplate restTemplate;
 
-    public Project getProjectGitHub(String user, String projectName) {
-        String uri = "http://localhost:8082/api/v1/projects/" + user + "/" + projectName;
+    public Project getProjectGitHub(String user, String projectName, int nCommits, int nIssues, int maxPages) {
+        String uri = "http://localhost:8082/github/" + user +
+                "/" + projectName + "?maxPages=" + maxPages + "&nIssues=" + nIssues + "&nCommits=" + nCommits ;
         Project p = new Project();
         Project res = restTemplate.postForObject(uri, p, Project.class);
         return res;

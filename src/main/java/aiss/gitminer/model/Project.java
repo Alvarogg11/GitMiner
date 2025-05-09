@@ -35,8 +35,8 @@ public class Project {
     private List<Issue> issues;
 
     public Project(String id,String name,String webUrl) {
-        commits = new ArrayList<>();
-        issues = new ArrayList<>();
+        this.commits = new ArrayList<>();
+        this.issues = new ArrayList<>();
         this.id = id;
         this.name = name;
         this.webUrl = webUrl;
@@ -45,6 +45,14 @@ public class Project {
 
     public Project() {
 
+    }
+
+    public Project(String id, String name, String webUrl, List<Commit> commits, List<Issue> issues) {
+        this.commits = commits;
+        this.issues = issues;
+        this.id = id;
+        this.name = name;
+        this.webUrl = webUrl;
     }
 
 

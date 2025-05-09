@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Optional;
 
 @RestController
-@RequestMapping("/api/commits")
+@RequestMapping("/gitminer/commits")
 public class CommitController {
     @Autowired
     CommitRepository commitRepository;

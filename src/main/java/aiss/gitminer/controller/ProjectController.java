@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Optional;
 
 @RestController
-@RequestMapping("/api/projects")
+@RequestMapping("/gitminer/projects")
 public class ProjectController {
 
     private final ProjectService service;
@@ -33,7 +33,7 @@ public class ProjectController {
 
     //GET http://localhost:8080/api/projects/{id}
 
-    @GetMapping("{id}")
+    @GetMapping("/{id}")
     public Project findOne(@PathVariable String id) throws ProjectNotFoundException {
         Optional<Project> project = projectRepository.findById(id);
         if (!project.isPresent()) {
@@ -49,15 +49,18 @@ public class ProjectController {
     @PostMapping
     public Project save(@Valid @RequestBody Project project) {
         Project _project = projectRepository.
-                save(new Project(project.getId(),project.getName(),project.getWebUrl()));
+                save(new Project(project.getId(),project.getName(),project.getWebUrl(), project.getCommits(), project.getIssues()));
         return _project;
     }
 
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/{workspace}/{repo_slug}")
     public Project save(@Valid @PathVariable String workspace,
-                        @PathVariable String repo_slug) {
-        Project p = service.getProjectGitHub(workspace,repo_slug);
+                        @PathVariable String repo_slug,
+                        @RequestParam(required = false, defaultValue = "5") int nCommits,
+                        @RequestParam(required = false, defaultValue = "5") int nIssues,
+                        @RequestParam(required = false, defaultValue = "2") int maxPages) {
+        Project p = service.getProjectGitHub(workspace,repo_slug, nCommits, nIssues, maxPages);
         Project _project = projectRepository.
                 save(p);
         return _project;
