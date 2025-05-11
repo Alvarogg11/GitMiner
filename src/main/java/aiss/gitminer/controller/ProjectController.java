@@ -54,13 +54,26 @@ public class ProjectController {
     }
 
     @ResponseStatus(HttpStatus.CREATED)
-    @PostMapping("/{workspace}/{repo_slug}")
-    public Project save(@Valid @PathVariable String workspace,
+    @PostMapping("github/{workspace}/{repo_slug}")
+    public Project saveGithub(@Valid @PathVariable String workspace,
                         @PathVariable String repo_slug,
                         @RequestParam(required = false, defaultValue = "5") int nCommits,
                         @RequestParam(required = false, defaultValue = "5") int nIssues,
                         @RequestParam(required = false, defaultValue = "2") int maxPages) {
         Project p = service.getProjectGitHub(workspace,repo_slug, nCommits, nIssues, maxPages);
+        Project _project = projectRepository.
+                save(p);
+        return _project;
+    }
+
+    @ResponseStatus(HttpStatus.CREATED)
+    @PostMapping("bitbucket/{workspace}/{repo_slug}")
+    public Project saveBitBucket(@Valid @PathVariable String workspace,
+                        @PathVariable String repo_slug,
+                        @RequestParam(required = false, defaultValue = "5") int nCommits,
+                        @RequestParam(required = false, defaultValue = "5") int nIssues,
+                        @RequestParam(required = false, defaultValue = "2") int maxPages) {
+        Project p = service.getProjectBitBucket(workspace,repo_slug, nCommits, nIssues, maxPages);
         Project _project = projectRepository.
                 save(p);
         return _project;

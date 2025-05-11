@@ -18,4 +18,12 @@ public class ProjectService {
         Project res = restTemplate.postForObject(uri, p, Project.class);
         return res;
     }
+
+    public Project getProjectBitBucket(String user, String projectName, int nCommits, int nIssues, int maxPages) {
+        String uri = "http://localhost:8082/bitbucket/" + user +
+                "/" + projectName + "?maxPages=" + maxPages + "&nIssues=" + nIssues + "&nCommits=" + nCommits ;
+        Project p = new Project();
+        Project res = restTemplate.postForObject(uri, p, Project.class);
+        return res;
+    }
 }
