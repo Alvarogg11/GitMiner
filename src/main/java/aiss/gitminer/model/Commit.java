@@ -36,6 +36,8 @@ public class Commit {
             "")
     private String webUrl;
 
+    public Commit() {}
+
     public String getId() {
         return id;
     }

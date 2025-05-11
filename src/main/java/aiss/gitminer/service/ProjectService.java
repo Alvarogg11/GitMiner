@@ -20,7 +20,7 @@ public class ProjectService {
     }
 
     public Project getProjectBitBucket(String user, String projectName, int nCommits, int nIssues, int maxPages) {
-        String uri = "http://localhost:8082/bitbucket/" + user +
+        String uri = "http://localhost:8081/bitbucket/" + user +
                 "/" + projectName + "?maxPages=" + maxPages + "&nIssues=" + nIssues + "&nCommits=" + nCommits ;
         Project p = new Project();
         Project res = restTemplate.postForObject(uri, p, Project.class);

@@ -50,6 +50,8 @@ public class Issue {
     @JoinColumn(name = "issueId")
     private List<Comment> comments;
 
+    public Issue() {}
+
     public String getId() {
         return id;
     }

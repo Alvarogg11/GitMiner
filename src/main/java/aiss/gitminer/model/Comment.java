@@ -1,13 +1,13 @@
 
 package aiss.gitminer.model;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonAlias;
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder;
 
-import javax.annotation.Generated;
 import javax.persistence.*;
 import javax.validation.constraints.NotEmpty;
-import javax.validation.constraints.NotNull;
 
 @Entity
 @Table(name = "Comment")
@@ -25,12 +25,24 @@ public class Comment {
     @JoinColumn(name = "author_id", referencedColumnName = "id")
     @OneToOne(cascade=CascadeType.ALL)
     private User author;
-
-    @JsonProperty("created_at")
     @NotEmpty(message = "The field created_at cannot be empty.")
+    @JsonProperty("createdAt")
     private String createdAt;
-    @JsonProperty("updated_at")
+    @JsonProperty("updatedAt")
     private String updatedAt;
+
+    @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
+    public Comment(@JsonProperty("id") String id, @JsonProperty("body") String body,
+                   @JsonProperty("author") User author, @JsonProperty("createdAt") String createdAt,
+                   @JsonProperty("updatedAt") String updatedAt) {
+        this.id = id;
+        this.body = body;
+        this.author = author;
+        this.createdAt = createdAt;
+        this.updatedAt = updatedAt;
+    }
+
+    public Comment() { }
 
     public String getId() {
         return id;
@@ -61,7 +73,7 @@ public class Comment {
     }
 
     public void setCreatedAt(String createdAt) {
-        this.createdAt = createdAt;
+        this.createdAt = this.createdAt;
     }
 
     public String getUpdatedAt() {
@@ -92,7 +104,7 @@ public class Comment {
         sb.append('=');
         sb.append(((this.createdAt == null) ? "<null>" : this.createdAt));
         sb.append(',');
-        sb.append("updatedAt");
+        sb.append("updated_at");
         sb.append('=');
         sb.append(((this.updatedAt == null) ? "<null>" : this.updatedAt));
         sb.append(',');
