@@ -14,9 +14,9 @@ class ProjectServiceTest {
     ProjectService service;
 
     @Test
-    void getProjectGitHub() {
-        Project p  = service.getProjectGitHub("octocat", "Spoon-Knife", 2, 3,4);
-        assertEquals("https://github.com/octocat/Spoon-Knife", p.getWebUrl());
+    void getProjectGitLab() {
+        Project p = service.getProjectGitLab("13083", "GitLabFoss", 2, 3, 4);
+        assertEquals("https://gitlab.com/gitlab-org/gitlab-foss", p.getWebUrl());
         System.out.println(p);
     }
 }

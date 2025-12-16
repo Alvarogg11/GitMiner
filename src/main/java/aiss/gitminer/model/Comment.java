@@ -26,20 +26,20 @@ public class Comment {
     @OneToOne(cascade=CascadeType.ALL)
     private User author;
     @NotEmpty(message = "The field created_at cannot be empty.")
-    @JsonProperty("createdAt")
-    private String createdAt;
-    @JsonProperty("updatedAt")
-    private String updatedAt;
+    @JsonProperty("created_at")
+    private String created_at;
+    @JsonProperty("updated_at")
+    private String updated_at;
 
     @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
     public Comment(@JsonProperty("id") String id, @JsonProperty("body") String body,
-                   @JsonProperty("author") User author, @JsonProperty("createdAt") String createdAt,
-                   @JsonProperty("updatedAt") String updatedAt) {
+                   @JsonProperty("author") User author, @JsonProperty("created_at") String created_at,
+                   @JsonProperty("updated_at") String updated_at) {
         this.id = id;
         this.body = body;
         this.author = author;
-        this.createdAt = createdAt;
-        this.updatedAt = updatedAt;
+        this.created_at = created_at;
+        this.updated_at = updated_at;
     }
 
     public Comment() { }
@@ -69,19 +69,19 @@ public class Comment {
     }
 
     public String getCreatedAt() {
-        return createdAt;
+        return created_at;
     }
 
     public void setCreatedAt(String createdAt) {
-        this.createdAt = this.createdAt;
+        this.created_at = created_at;
     }
 
     public String getUpdatedAt() {
-        return updatedAt;
+        return updated_at;
     }
 
     public void setUpdatedAt(String updatedAt) {
-        this.updatedAt = updatedAt;
+        this.updated_at = updated_at;
     }
 
     @Override
@@ -102,11 +102,11 @@ public class Comment {
         sb.append(',');
         sb.append("createdAt");
         sb.append('=');
-        sb.append(((this.createdAt == null) ? "<null>" : this.createdAt));
+        sb.append(((this.created_at == null) ? "<null>" : this.created_at));
         sb.append(',');
         sb.append("updated_at");
         sb.append('=');
-        sb.append(((this.updatedAt == null) ? "<null>" : this.updatedAt));
+        sb.append(((this.updated_at == null) ? "<null>" : this.updated_at));
         sb.append(',');
         if (sb.charAt((sb.length() - 1)) == ',') {
             sb.setCharAt((sb.length() - 1), ']');

@@ -19,9 +19,9 @@ public class ProjectService {
         return res;
     }
 
-    public Project getProjectBitBucket(String user, String projectName, int nCommits, int nIssues, int maxPages) {
-        String uri = "http://localhost:8081/bitbucket/" + user +
-                "/" + projectName + "?maxPages=" + maxPages + "&nIssues=" + nIssues + "&nCommits=" + nCommits ;
+    public Project getProjectGitLab(String projectId, String unusedRepoName, int nCommits, int nIssues, int maxPages) {
+        String uri = "http://localhost:8081/gitlab/" + projectId +
+                "?maxPages=" + maxPages + "&nIssues=" + nIssues + "&nCommits=" + nCommits ;
         Project p = new Project();
         Project res = restTemplate.postForObject(uri, p, Project.class);
         return res;
